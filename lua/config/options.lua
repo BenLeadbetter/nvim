@@ -35,6 +35,22 @@ vim.opt.writebackup = false
 
 vim.g.autoformat = false
 
+-- NOTE: codelldb's bundled LLDB ships no `debugserver` on macOS, so it asks `xcrun` for
+-- Apple's. Inside a Nix devshell `xcrun` is nixpkgs' xcbuild stub and `DEVELOPER_DIR`
+-- points at the Nix apple-sdk, neither of which has one, and every launch fails with
+-- "could not find 'debugserver'". Pin it to the system copy so the lookup never happens.
+if vim.fn.has("mac") == 1 and not vim.env.LLDB_DEBUGSERVER_PATH then
+	for _, path in ipairs({
+		"/Applications/Xcode.app/Contents/SharedFrameworks/LLDB.framework/Versions/A/Resources/debugserver",
+		"/Library/Developer/CommandLineTools/Library/PrivateFrameworks/LLDB.framework/Versions/A/Resources/debugserver",
+	}) do
+		if vim.uv.fs_stat(path) then
+			vim.env.LLDB_DEBUGSERVER_PATH = path
+			break
+		end
+	end
+end
+
 -- rustacean config
 vim.g.rustaceanvim = {
 	server = {
