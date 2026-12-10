@@ -22,3 +22,13 @@ keymap("n", "]B", ":blast<cr>", opts)
 keymap("n", "[B", ":bfirst<cr>", opts)
 keymap("n", "<leader>qab", ":bufdo bw<cr>", opts)
 keymap("n", "<leader>qa!", ":bufdo bw!<cr>", opts)
+
+-- yank the current buffer's path relative to the cwd
+vim.keymap.set("n", "yp", function()
+  local path = vim.fn.expand("%:.")
+  if path == "" then
+    vim.notify("Buffer has no path", vim.log.levels.WARN)
+    return
+  end
+  vim.fn.setreg(vim.v.register, path)
+end, { silent = true, desc = "Yank relative path" })
