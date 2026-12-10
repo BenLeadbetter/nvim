@@ -23,7 +23,11 @@ vim.api.nvim_create_autocmd("BufDelete", {
 					return
 				end
 			end
-			Snacks.dashboard()
+			-- NOTE: Take over the empty buffer and its window, as snacks does at
+			-- startup. With no `buf`/`win`, snacks opens the dashboard in a new
+			-- full-screen float, which covers the tabline and statusline, and the next
+			-- file opened (e.g. via the picker) lands inside that float.
+			Snacks.dashboard.open({ buf = buf, win = vim.api.nvim_get_current_win() })
 		end)
 	end,
 })
