@@ -1,8 +1,9 @@
-tt.*
-.tests
-doc/tags
-debug
+.envrc.local
 .repro
-foo.*
+.tests
 *.log
 data
+debug
+doc/tags
+foo.*
+tt.*
