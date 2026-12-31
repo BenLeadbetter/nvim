@@ -63,3 +63,9 @@ vim.g.rustaceanvim = {
 		},
 	},
 }
+
+-- NOTE: Kaitai Struct specs (.ksy) are plain YAML, so treating them as `yaml` gets the yaml
+-- treesitter parser for highlighting and yamlls for diagnostics/completion/hover. yamlls
+-- validates them against the official KSY schema, which SchemaStore.nvim (yaml extra)
+-- already maps to `*.ksy`.
+vim.filetype.add({ extension = { ksy = "yaml" } })
